@@ -1239,3 +1239,9 @@ function abundantNumber(num) {
   }
   return num > 1 && sum > num;
 }
+
+function matrixSquareUp(b) {
+  return Array.from({ length: b }, (_, i) =>
+    Array.from({ length: b }, (_, j) => (j >= b - 1 - i ? String(b - j) : "x")),
+  );
+}
