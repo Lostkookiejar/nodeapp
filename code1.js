@@ -1228,3 +1228,14 @@ function findX(n) {
 function divisibleBy(numbers, divisor) {
   return numbers.filter((n) => n % divisor === 0);
 }
+
+function abundantNumber(num) {
+  let sum = 1;
+  for (let i = 2; i * i <= num; i++) {
+    if (num % i === 0) {
+      sum += i;
+      if (i !== num / i) sum += num / i;
+    }
+  }
+  return num > 1 && sum > num;
+}
