@@ -1245,3 +1245,10 @@ function matrixSquareUp(b) {
     Array.from({ length: b }, (_, j) => (j >= b - 1 - i ? String(b - j) : "x")),
   );
 }
+
+function containAllRots(strng, arr) {
+  const set = new Set(arr);
+  return [...strng].every((_, i) =>
+    set.has(strng.slice(i) + strng.slice(0, i)),
+  );
+}
