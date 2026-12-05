@@ -1224,3 +1224,7 @@ function binRota(arr) {
 function findX(n) {
   return n * n * (3 * n - 2);
 }
+
+function divisibleBy(numbers, divisor) {
+  return numbers.filter((n) => n % divisor === 0);
+}
