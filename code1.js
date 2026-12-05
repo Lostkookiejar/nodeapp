@@ -1220,3 +1220,7 @@ function nextHappyYear(year) {
 function binRota(arr) {
   return arr.flatMap((row, i) => (i % 2 === 0 ? row : [...row].reverse()));
 }
+
+function findX(n) {
+  return n * n * (3 * n - 2);
+}
