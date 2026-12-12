@@ -1268,3 +1268,10 @@ class Dictionary {
       : `Can't find entry for ${key}`;
   }
 }
+
+function isSmooth(arr) {
+  const n = arr.length;
+  const mid = n % 2 === 1 ? arr[(n - 1) / 2] : arr[n / 2 - 1] + arr[n / 2];
+
+  return arr[0] === arr[n - 1] && arr[0] === mid;
+}
