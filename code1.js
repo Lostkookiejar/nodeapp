@@ -1252,3 +1252,19 @@ function containAllRots(strng, arr) {
     set.has(strng.slice(i) + strng.slice(0, i)),
   );
 }
+
+class Dictionary {
+  constructor() {
+    this.entries = new Map();
+  }
+
+  newEntry(key, value) {
+    this.entries.set(key, value);
+  }
+
+  look(key) {
+    return this.entries.has(key)
+      ? this.entries.get(key)
+      : `Can't find entry for ${key}`;
+  }
+}
