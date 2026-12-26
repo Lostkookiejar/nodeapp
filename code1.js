@@ -1351,3 +1351,11 @@ function batteryBars(percent) {
   }
   return "[" + hash + dot + "]";
 }
+
+function flipPairs(xs) {
+  const result = [...xs];
+  for (let i = 0; i + 1 < result.length; i += 4) {
+    [result[i], result[i + 1]] = [result[i + 1], result[i]];
+  }
+  return result;
+}
