@@ -1363,3 +1363,15 @@ function flipPairs(xs) {
 function filter_list(l) {
   return l.filter((item) => typeof item === "number");
 }
+
+const ultimateReverse = (s) => {
+  const lengths = s.map((word) => word.length);
+  const reversed = s.join("").split("").reverse().join("");
+
+  let pos = 0;
+  return lengths.map((len) => {
+    const word = reversed.slice(pos, pos + len);
+    pos += len;
+    return word;
+  });
+};
