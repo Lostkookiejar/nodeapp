@@ -1314,26 +1314,40 @@ function fizzbuzz(n) {
 }
 
 function countDirectionChanges(readings) {
-  let count = 0
-  let prevTrend = null
-  let currentTrend = null
-  let changes = 0
-  while (count < readings.length - 1){
-    if (readings[count + 1] > readings[count]){
-      currentTrend = "increasing"
-    } else if (readings[count + 1] < readings[count]){
-      currentTrend = "decreasing"
+  let count = 0;
+  let prevTrend = null;
+  let currentTrend = null;
+  let changes = 0;
+  while (count < readings.length - 1) {
+    if (readings[count + 1] > readings[count]) {
+      currentTrend = "increasing";
+    } else if (readings[count + 1] < readings[count]) {
+      currentTrend = "decreasing";
     }
-    if (prevTrend == null){
-      prevTrend = currentTrend
-    } else if (prevTrend != currentTrend){
-      changes += 1
+    if (prevTrend == null) {
+      prevTrend = currentTrend;
+    } else if (prevTrend != currentTrend) {
+      changes += 1;
     }
-    prevTrend = currentTrend
-    count++
+    prevTrend = currentTrend;
+    count++;
   } //minus one because we don't need to iterate over the last element of the array.
-  
-  
-  if (currentTrend == null) return 0
-  return changes
+
+  if (currentTrend == null) return 0;
+  return changes;
+}
+
+function batteryBars(percent) {
+  // your code here
+  let hash = "";
+  let dot = "";
+  const count = Math.floor(percent / 20);
+  const countDot = 5 - count;
+  for (i = 1; i <= count; i++) {
+    hash += "#";
+  }
+  for (j = 1; j <= countDot; j++) {
+    dot += ".";
+  }
+  return "[" + hash + dot + "]";
 }
