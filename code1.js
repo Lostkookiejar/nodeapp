@@ -1312,3 +1312,28 @@ function fizzbuzz(n) {
   }
   return result;
 }
+
+function countDirectionChanges(readings) {
+  let count = 0
+  let prevTrend = null
+  let currentTrend = null
+  let changes = 0
+  while (count < readings.length - 1){
+    if (readings[count + 1] > readings[count]){
+      currentTrend = "increasing"
+    } else if (readings[count + 1] < readings[count]){
+      currentTrend = "decreasing"
+    }
+    if (prevTrend == null){
+      prevTrend = currentTrend
+    } else if (prevTrend != currentTrend){
+      changes += 1
+    }
+    prevTrend = currentTrend
+    count++
+  } //minus one because we don't need to iterate over the last element of the array.
+  
+  
+  if (currentTrend == null) return 0
+  return changes
+}
